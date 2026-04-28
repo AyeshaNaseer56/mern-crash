@@ -8,19 +8,24 @@ export const useProductStore = create((set) => ({
     if (!newProduct.name || !newProduct.image || !newProduct.price) {
       return { sucess: false, message: "Please fill in all feilds." };
     }
-    const res = await fetch("/api/products", {
-      method: "POST",
-      headers: {
-        "content-Type": "application/json",
+    const res = await fetch(
+      "https://your-backend-url.onrender.com/api/products",
+      {
+        method: "POST",
+        headers: {
+          "content-Type": "application/json",
+        },
+        body: JSON.stringify(newProduct),
       },
-      body: JSON.stringify(newProduct),
-    });
+    );
     const data = await res.json();
     set((state) => ({ products: [...state.products, data.data] }));
     return { sucess: true, message: "Product created successfully." };
   },
   fetchProducts: async () => {
-    const res = await fetch("/api/products");
+    const res = await fetch(
+      "https://your-backend-url.onrender.com/api/products",
+    );
     const data = await res.json();
     set({ products: data.data });
   },
@@ -29,9 +34,12 @@ export const useProductStore = create((set) => ({
   //  New product add karna
   //  UI ko automatically update karna
   deleteProduct: async (pid) => {
-    const res = await fetch(`/api/products/${pid}`, {
-      method: "DELETE",
-    });
+    const res = await fetch(
+      `https://your-backend-url.onrender.com/api/products/${pid}`,
+      {
+        method: "DELETE",
+      },
+    );
     const data = await res.json();
     if (!data.success) return { success: false, message: data.message };
 
@@ -49,13 +57,16 @@ export const useProductStore = create((set) => ({
     ) {
       return { success: false, message: "Please fill in all fields." };
     }
-    const res = await fetch(`/api/products/${pid}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
+    const res = await fetch(
+      `https://your-backend-url.onrender.com/api/products/${pid}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updatedProduct),
       },
-      body: JSON.stringify(updatedProduct),
-    });
+    );
     const data = await res.json();
     if (!data.success) return { success: false, message: data.message };
 

@@ -3,13 +3,13 @@ import { vh } from "framer-motion";
 import { Route, Routes } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import CreatePage from "./pages/CreatePage";
-import NavBar from "./component/NavBar";
+import Navbar from "./component/Navbar";
 
 export default function App() {
   return (
     <>
       <Box minH={"100vh"}>  {/* box work as div imported from chakra */}
-        <NavBar />
+        <Navbar />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/create" element={<CreatePage />} />
